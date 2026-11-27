@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nunito:wght@700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", "Nunito", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", "Noto Sans KR", "Space Grotesk", sans-serif;
+  --font-mono: "Nunito", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom background utility for Night Sky Theme */
+.night-sky {
+  background: linear-gradient(135deg, #070e17 0%, #0d1e36 50%, #1b3760 100%);
+}
+
+/* Warm Cream Pastel Storybook Canvas for Home View */
+.pastel-home-canvas {
+  background-color: #fbf4e4;
+}
+
+/* Illustrated outlined pastel countdown numbers */
+.pastel-stroke-text {
+  -webkit-text-stroke: 1.8px #1e2433;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(30, 36, 51, 0.14);
+}
+
+/* Custom scrollbars for the horizontal sliders and calendars */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Sparkle glow effects */
+.dsd-active-glow {
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
+}
+
+/* Hide scrollbars for chrome/safari/firefox custom picker */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

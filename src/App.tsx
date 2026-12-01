@@ -785,16 +785,16 @@ function getInitialAstroDate(): Date {
   // Get location from localStorage if exists
   let lat = 35.2443; // Default to '창원 삼계초등학교'
   let lng = 128.5085;
-  const saved = localStorage.getItem('dsd_curr_location');
-  if (saved) {
-    try {
+  try {
+    const saved = localStorage.getItem('dsd_curr_location');
+    if (saved) {
       const parsed = JSON.parse(saved);
-      if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
+      if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number' && isFinite(parsed.lat) && isFinite(parsed.lng)) {
         lat = parsed.lat;
         lng = parsed.lng;
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
   
   const tzOffset = getTzOffsetHelper(lng);
   
@@ -883,36 +883,62 @@ export default function App() {
   
   // Coordinate & Location state (loads from localStorage or defaults)
   const [currentLocation, setCurrentLocation] = useState<Location>(() => {
-    const saved = localStorage.getItem('dsd_curr_location');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        // Fallback
+    try {
+      const saved = localStorage.getItem('dsd_curr_location');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (
+          parsed &&
+          typeof parsed.lat === 'number' &&
+          typeof parsed.lng === 'number' &&
+          isFinite(parsed.lat) &&
+          isFinite(parsed.lng) &&
+          typeof parsed.name === 'string'
+        ) {
+          return parsed;
+        }
       }
+    } catch (e) {
+      // Fallback
     }
     return DEFAULT_LOCATIONS[0];
   });
 
   // Saved Favorite Locations (up to 3)
   const [favorites, setFavorites] = useState<Location[]>(() => {
-    const saved = localStorage.getItem('dsd_favorites');
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem('dsd_favorites');
+      if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed.slice(0, 3);
-      } catch (e) {}
-    }
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter(
+              (item) =>
+                item &&
+                typeof item.lat === 'number' &&
+                typeof item.lng === 'number' &&
+                isFinite(item.lat) &&
+                isFinite(item.lng) &&
+                typeof item.name === 'string'
+            )
+            .slice(0, 3);
+        }
+      }
+    } catch (e) {}
     return [];
   });
 
   // Saving location states
   useEffect(() => {
-    localStorage.setItem('dsd_curr_location', JSON.stringify(currentLocation));
+    try {
+      localStorage.setItem('dsd_curr_location', JSON.stringify(currentLocation));
+    } catch (e) {}
   }, [currentLocation]);
 
   useEffect(() => {
-    localStorage.setItem('dsd_favorites', JSON.stringify(favorites));
+    try {
+      localStorage.setItem('dsd_favorites', JSON.stringify(favorites));
+    } catch (e) {}
   }, [favorites]);
 
   // Toast overlay system

@@ -2080,21 +2080,33 @@ export default function App() {
         mapRef.current = mapObj;
         L.control.zoom({ position: 'topright' }).addTo(mapObj);
 
-        let tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+        let tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
         let attribution = '© OpenStreetMap contributors';
+        let tileClassName = '';
+        let maxZoom = 19;
+        let maxNativeZoom = 19;
+
         if (mapStyle === 'dark') {
-          tileUrl = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
-          attribution = '© OpenStreetMap | CartoDB';
+          tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+          attribution = '© OpenStreetMap contributors (Dark Mode)';
+          tileClassName = 'dark-map-tiles';
         } else if (mapStyle === 'light') {
-          tileUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
-          attribution = '© OpenStreetMap | CartoDB';
+          tileUrl = 'https://tile.opentopomap.org/{z}/{x}/{y}.png';
+          attribution = 'Map data: © OpenStreetMap contributors, SRTM | Style: © OpenTopoMap';
+          maxZoom = 19;
+          maxNativeZoom = 17;
         } else if (mapStyle === 'voyager') {
-          tileUrl = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
-          attribution = '© OpenStreetMap | CartoDB';
+          tileUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+          attribution = 'Tiles © Esri — World Imagery';
+          maxZoom = 19;
+          maxNativeZoom = 17;
         }
 
         L.tileLayer(tileUrl, {
-          attribution
+          attribution,
+          maxZoom,
+          maxNativeZoom,
+          className: tileClassName,
         }).addTo(mapObj);
 
         // Pulse circular custom marker (No broken 404 paths)
@@ -3983,10 +3995,10 @@ export default function App() {
                             지도를 클릭하여 즉각 핀포인트 마커 및 위경도를 동기화하세요
                           </p>
                         </div>
-                        <div className="flex flex-wrap bg-white p-1 rounded-full border-[2px] border-[#1E2433] gap-0.5 text-[11px] font-black shadow-[0_2px_0_rgba(30,36,51,0.08)]">
+                        <div className="inline-flex items-center flex-nowrap shrink-0 overflow-x-auto max-w-full bg-white p-1 rounded-full border-[2px] border-[#1E2433] gap-0.5 text-[11px] font-black shadow-[0_2px_0_rgba(30,36,51,0.08)] scrollbar-none">
                           <button
                             onClick={() => setMapStyle('streets')}
-                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                               mapStyle === 'streets'
                                 ? 'bg-[#7E70E8] text-white shadow-sm'
                                 : 'text-[#475569] hover:text-[#122646]'
@@ -3996,7 +4008,7 @@ export default function App() {
                           </button>
                           <button
                             onClick={() => setMapStyle('dark')}
-                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                               mapStyle === 'dark'
                                 ? 'bg-[#7E70E8] text-white shadow-sm'
                                 : 'text-[#475569] hover:text-[#122646]'
@@ -4006,23 +4018,23 @@ export default function App() {
                           </button>
                           <button
                             onClick={() => setMapStyle('light')}
-                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                               mapStyle === 'light'
                                 ? 'bg-[#7E70E8] text-white shadow-sm'
                                 : 'text-[#475569] hover:text-[#122646]'
                             }`}
                           >
-                            ☀️ 밝게
+                            ☀️ 지형도
                           </button>
                           <button
                             onClick={() => setMapStyle('voyager')}
-                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                               mapStyle === 'voyager'
                                 ? 'bg-[#7E70E8] text-white shadow-sm'
                                 : 'text-[#475569] hover:text-[#122646]'
                             }`}
                           >
-                            🗺️ 거리뷰
+                            🛰️ 위성뷰
                           </button>
                         </div>
                       </div>

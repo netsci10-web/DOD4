@@ -54,3 +54,9 @@
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* API-key-free dark night-vision map tile filter */
+.dark-map-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(80%);
+}
+
